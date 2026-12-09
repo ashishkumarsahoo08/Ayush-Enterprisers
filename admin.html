@@ -9,24 +9,24 @@
 <body>
 
   <!-- Login Screen -->
-  <div id="loginView" style="min-height:100vh; display:grid; place-items:center; padding:1rem;">
-    <form id="adminLoginForm" class="card" style="max-width:380px; width:100%;">
-      <h2 style="margin-bottom:0.25rem;">Owner Admin Login</h2>
-      <p style="font-size:0.82rem; color:var(--muted); margin-bottom:1rem;">
-        Sahoo Variety Store &amp; Ayush Enterprises
-      </p>
-      <div class="form-group">
-        <label>Admin Password</label>
-        <input type="password" id="adminPassInput" required placeholder="Enter owner password" />
-        <small style="color:var(--muted); font-size:0.74rem;"> </small>
-      </div>
-      <p id="loginError" style="color:var(--danger); font-size:0.8rem; margin-bottom:0.75rem;"></p>
-      <button type="submit" class="btn btn-primary" style="width:100%;">Sign In to Dashboard</button>
-      <div style="text-align:center; margin-top:1rem;">
-        <a href="index.html" style="font-size:0.82rem; color:var(--primary);">← Back to Customer Website</a>
-      </div>
-    </form>
+  
+<div class="login-shell" id="login-shell">
+  <div class="login-card">
+    <a class="back-link" href="/">← Back to website</a>
+
+    <div class="brand-icon">SV</div>
+    <span class="eyebrow">SAHOO VARIETY STORE</span>
+
+    <h1>Owner sign in</h1>
+    <p>Sign in with an approved Google account to manage products, farmer enquiries and store information.</p>
+
+    <button class="primary" type="button" id="google-login">
+      Continue with Google
+    </button>
+
+    <div class="notice" id="login-message" role="status"></div>
   </div>
+</div>
 
   <!-- Authenticated Dashboard -->
   <div id="dashboardView" style="display:none;">
@@ -201,6 +201,7 @@
   </div>
 
   <script src="js/store-data.js"></script>
-  <script src="js/admin.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/admin.js" defer></script>
 </body>
 </html>

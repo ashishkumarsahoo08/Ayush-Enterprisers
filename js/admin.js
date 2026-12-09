@@ -1,29 +1,26 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const loginView = document.getElementById('loginView');
+  // Get the login and dashboard elements
+  const loginShell = document.getElementById('login-shell');
   const dashboardView = document.getElementById('dashboardView');
+  const googleLoginButton = document.getElementById('google-login');
+  const loginMessage = document.getElementById('login-message');
 
-  function checkAuth() {
-    const isAuth = sessionStorage.getItem(STORAGE_KEYS.ADMIN_AUTH) === 'true';
-    loginView.style.display = isAuth ? 'none' : 'grid';
-    dashboardView.style.display = isAuth ? 'block' : 'none';
-    if (isAuth) initDashboard();
+  // Check whether all required HTML elements exist
+  if (!loginShell || !dashboardView || !googleLoginButton || !loginMessage) {
+    console.error('Owner login HTML elements are missing.');
+    return;
   }
 
-  document.getElementById('adminLoginForm').addEventListener('submit', e => {
-    e.preventDefault();
-    const pass = document.getElementById('adminPassInput').value;
-    if (pass === 'Aayush0408') {
-      sessionStorage.setItem(STORAGE_KEYS.ADMIN_AUTH, 'true');
-      checkAuth();
-    } else {
-      document.getElementById('loginError').textContent = 'Invalid password. ';
-    }
+  // Keep the dashboard hidden until authentication is implemented
+  loginShell.style.display = 'grid';
+  dashboardView.style.display = 'none';
+
+  // Temporary message until Supabase Google login is configured
+  googleLoginButton.addEventListener('click', () => {
+    loginMessage.textContent =
+      'Google sign-in will be enabled after Supabase configuration.';
   });
 
-  document.getElementById('logoutBtn').addEventListener('click', () => {
-    sessionStorage.removeItem(STORAGE_KEYS.ADMIN_AUTH);
-    checkAuth();
-  });
 
   // Tab Switching
   document.querySelectorAll('#adminTabs .tab-btn').forEach(btn => {
@@ -266,5 +263,4 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('settingsSavedMsg').textContent = 'Settings Saved!';
   });
 
-  checkAuth();
 });

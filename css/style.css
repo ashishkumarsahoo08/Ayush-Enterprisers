@@ -670,3 +670,54 @@ th {
 .photo-background .faq-item {
   color: var(--text);
 }
+
+/* Owner Login Page */
+#login-shell {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: #f5f7fb;
+}
+
+#login-shell .login-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 32px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+#login-shell h1,
+#login-shell h2 {
+    color: #172033;
+    margin-bottom: 12px;
+}
+
+#login-shell p {
+    color: #4a586c;
+    line-height: 1.6;
+}
+
+#google-login {
+    width: 100%;
+    padding: 13px 18px;
+    margin-top: 20px;
+    border: 1px solid #0ebd08;
+    border-radius: 9px;
+    background: #ebf3e9;
+    color: #030202;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+#login-message {
+    margin-top: 14px;
+    font-size: 13px;
+    color: #dc2626;
+}
